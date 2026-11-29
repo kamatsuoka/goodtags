@@ -101,7 +101,7 @@ case "${PLATFORM}" in
     if [ "${DEVICE_STATE}" != "Booted" ]; then
       echo "booting ${DEVICE_NAME}..."
       xcrun simctl boot "${DEVICE_ID}"
-      open -a Simulator
+      "$(dirname "$0")/open-simulator-viewer.sh" "${DEVICE_ID}"
       sleep 3
     fi
 

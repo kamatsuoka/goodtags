@@ -11,7 +11,7 @@ else
   "$(dirname "$0")/xcodebuild.sh" -configuration "$CONFIGURATION" -destination "platform=iOS Simulator,name=$SIM"
   UDID=$(xcrun simctl list devices | grep "    ${SIM} (" | grep -oE '[0-9A-F-]{36}' | head -1)
   xcrun simctl boot "$UDID" || true
-  open -a Simulator --args -CurrentDeviceUDID "$UDID"
+  "$(dirname "$0")/open-simulator-viewer.sh" "$UDID"
   xcrun simctl install "$UDID" "ios/build/Build/Products/${CONFIGURATION}-iphonesimulator/goodtags.app"
   xcrun simctl launch "$UDID" com.fogcitysingers.goodtags
 fi
