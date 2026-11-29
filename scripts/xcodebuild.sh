@@ -12,4 +12,6 @@
 # allowing llbuild to correctly skip unchanged script phases.
 export PATH
 PATH="$(printf '%s' "$PATH" | tr ':' '\n' | grep -v '^/private/tmp/xfs-' | paste -sd':')"
-exec xcodebuild -workspace ios/goodtags.xcworkspace -scheme goodtags -derivedDataPath ios/build "$@"
+# Builds go to Xcode's default DerivedData, shared with the Xcode IDE; use
+# ios-app-path.sh to find the built app.
+exec xcodebuild -workspace ios/goodtags.xcworkspace -scheme goodtags "$@"
