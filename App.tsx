@@ -1,5 +1,5 @@
 import CommonStyles from '@app/constants/CommonStyles'
-import { useAppSelector } from '@app/hooks'
+import { useAppSelector, useWindowShape } from '@app/hooks'
 import StatusBarModule from '@app/modules/StatusBarModule'
 import RootStackNavigator from '@app/navigation/RootStackNavigator'
 import { persistor, store } from '@app/store'
@@ -32,22 +32,22 @@ function App() {
 
 function StatusBarController() {
   const showStatusBar = useAppSelector(state => state.options.showStatusBar)
+  const { shallowScreen } = useWindowShape()
 
   // Control status bar visibility using custom native module on Android
   // to avoid breaking edge-to-edge mode
   useEffect(() => {
     if (Platform.OS === 'android') {
       if (StatusBarModule) {
-        StatusBarModule.setHidden(!showStatusBar)
+        // iOS hides the status bar on phones in landscape; match that on Android
+        StatusBarModule.setHidden(!showStatusBar || shallowScreen)
       }
-      StatusBar.setTranslucent(true)
-      StatusBar.setBackgroundColor('transparent')
     } else {
       // iOS: use standard API
       StatusBar.setHidden(!showStatusBar, 'none')
     }
     StatusBar.setBarStyle('light-content')
-  }, [showStatusBar])
+  }, [showStatusBar, shallowScreen])
 
   // Don't render the StatusBar component on Android as it can interfere with edge-to-edge
   // Use imperative API instead (above)
@@ -55,14 +55,7 @@ function StatusBarController() {
     return null
   }
 
-  return (
-    <StatusBar
-      hidden={!showStatusBar}
-      translucent={true}
-      backgroundColor="transparent"
-      barStyle="light-content"
-    />
-  )
+  return <StatusBar hidden={!showStatusBar} barStyle="light-content" />
 }
 
 function AppContent() {

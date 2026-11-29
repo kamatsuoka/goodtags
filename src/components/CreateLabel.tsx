@@ -6,7 +6,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { NativeStackScreenProps } from '@react-navigation/native-stack'
 import { useCallback, useRef, useState } from 'react'
 
-import { TextInput as RNTextInput, StyleSheet, View } from 'react-native'
+import { StyleSheet, TextInputInstance, View } from 'react-native'
 import { TextInput, useTheme } from 'react-native-paper'
 
 type Props = NativeStackScreenProps<RootStackParamList, 'CreateLabel'>
@@ -18,7 +18,7 @@ export default function CreateLabel({ route }: Props) {
   const [draft, setDraft] = useState('')
   const dispatch = useAppDispatch()
   const theme = useTheme()
-  const inputRef = useRef<RNTextInput>(null)
+  const inputRef = useRef<TextInputInstance>(null)
 
   useFocusEffect(
     useCallback(() => {

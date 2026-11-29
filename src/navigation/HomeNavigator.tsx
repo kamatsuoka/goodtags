@@ -1,6 +1,7 @@
 import BackButton from '@app/components/BackButton'
 import LabelEditor from '@app/components/LabelEditor'
 import NavHeader from '@app/components/NavHeader'
+import { useStatusBarScreenOptions } from '@app/hooks'
 import ClassicScreen from '@app/screens/ClassicScreen'
 import DataScreen from '@app/screens/DataScreen'
 import EasyScreen from '@app/screens/EasyScreen'
@@ -34,10 +35,12 @@ export default function HomeNavigator() {
    * Notes: setting animation: none combined with freezeOnBlur
    * on tab navigator leads to wrong renders on the lists.
    */
+  const statusBarOptions = useStatusBarScreenOptions()
   const screenOptions: NativeStackNavigationOptions = {
     freezeOnBlur: true,
     headerShown: false,
     animation: 'fade',
+    ...statusBarOptions,
   }
 
   return (

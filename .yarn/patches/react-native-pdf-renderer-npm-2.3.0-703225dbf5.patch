@@ -1,0 +1,16 @@
+diff --git a/ios/ReactNativePdfRendererLibrary/RNPdfRendererComponentView.mm b/ios/ReactNativePdfRendererLibrary/RNPdfRendererComponentView.mm
+index 28d328a0b0d56f92dc39d1e9d7366c98602152dd..aab01707de9866720cb310a620574802ef75a5a6 100644
+--- a/ios/ReactNativePdfRendererLibrary/RNPdfRendererComponentView.mm
++++ b/ios/ReactNativePdfRendererLibrary/RNPdfRendererComponentView.mm
+@@ -51,6 +51,11 @@ BOOL observerAdded = NO;
+         [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(handleError:) name:RNPDFViewErrorNotification object:nil];
+     }
+     if(self = [super init]) {
++        // RN 0.88+ requires Fabric component views to set _props in the constructor
++        // (fixed upstream in 3.1.0).
++        static const auto defaultProps = std::make_shared<const RNPdfRendererViewProps>();
++        _props = defaultProps;
++
+         _pdfView = [RNPDFView new];
+         _pdfView.backgroundColor = UIColor.clearColor;
+         [self addSubview:_pdfView];
