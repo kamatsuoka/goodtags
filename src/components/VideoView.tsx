@@ -3,7 +3,7 @@ import { Video } from '@app/lib/models/Tag'
 import { RootStackParamList } from '@app/navigation/navigationParams'
 import { NativeStackScreenProps } from '@react-navigation/native-stack'
 import { useMemo, useRef, useState } from 'react'
-import { Dimensions, FlatList, Platform, StyleSheet, View, ViewToken } from 'react-native'
+import { Dimensions, FlatList, ListViewToken, Platform, StyleSheet, View } from 'react-native'
 import { useTheme } from 'react-native-paper'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import YoutubePlayer from 'react-native-youtube-iframe'
@@ -25,8 +25,8 @@ const VideoView = ({ route }: Props) => {
   const screen = Dimensions.get('window')
   const deviceAspectRatio = screen.width / screen.height
 
-  const onViewableItemsChanged = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
-    if (viewableItems.length > 0 && viewableItems[0].index !== null) {
+  const onViewableItemsChanged = useRef(({ viewableItems }: { viewableItems: ListViewToken[] }) => {
+    if (viewableItems.length > 0 && viewableItems[0].index != null) {
       const newIndex = viewableItems[0].index
       setCurrentIndex(newIndex)
       setPlaying(false)

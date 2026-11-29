@@ -162,6 +162,44 @@ describe('backgroundCheckForRemoteUpdates', () => {
     expect(sqlWrites[0]).toBeInstanceOf(Uint8Array)
   })
 
+  it('awaits each write before opening or moving the written file', async () => {
+    // Regression: File.write() became async in expo-file-system 58. Un-awaited, the
+    // validation open raced the DB write and opened a not-yet-written file -> "no such
+    // table: tags", so the update was discarded (seen on a fresh-install startup check).
+    const writesDone = new Set<string>()
+    mockFile.mockImplementation((uri: string) => ({
+      exists: true,
+      uri,
+      text: jest.fn(async () => '{}'),
+      write: jest.fn(
+        () =>
+          new Promise<void>(resolve =>
+            setImmediate(() => {
+              writesDone.add(uri)
+              resolve()
+            }),
+          ),
+      ),
+      copy: jest.fn(),
+      delete: jest.fn(),
+      move: jest.fn(async () => {
+        movedFrom.push(writesDone.has(uri) ? uri : `${uri} (before write finished)`)
+      }),
+    }))
+    let dbWrittenAtOpen: boolean | undefined
+    mockOpenDatabaseAsync.mockImplementation(async () => {
+      dbWrittenAtOpen = writesDone.has(tmpSqlPath)
+      return { getAllAsync: async () => [{ count: 6975 }], closeAsync: async () => {} }
+    })
+
+    const result = await runCheck()
+    await settle()
+
+    expect(result).toBe(DbUpdateResult.Updated)
+    expect(dbWrittenAtOpen).toBe(true)
+    expect(movedFrom).toEqual([tmpSqlPath, tmpManifestPath])
+  })
+
   it('reports up-to-date and stages nothing when the remote is not newer', async () => {
     // Local manifest reads back a generated_at at/above the remote's, so there's
     // nothing to download.

@@ -25,6 +25,12 @@ jest.mock('redux-persist', () => {
   }
 })
 
+// Reanimated 4.7+ resolves initializers.native.ts under Jest, which calls
+// setCSSEventHandler on the JS fallback module and throws. Stub it out.
+jest.mock('react-native-reanimated/src/initializers', () => ({
+  initializeReanimatedModule: () => {},
+}))
+
 // Mock only the modules we directly rely on that are problematic in Node.
 jest.mock('react-native-reanimated', () => require('react-native-reanimated/mock'))
 

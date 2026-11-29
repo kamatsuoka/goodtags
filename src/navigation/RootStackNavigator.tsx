@@ -2,7 +2,7 @@ import CreateLabel from '@app/components/CreateLabel'
 import NavHeader from '@app/components/NavHeader'
 import TagLabels from '@app/components/TagLabels'
 import VideoView from '@app/components/VideoView'
-import { useAppSelector } from '@app/hooks'
+import { useAppSelector, useStatusBarScreenOptions } from '@app/hooks'
 import { MainTheme, SansSerifTheme } from '@app/lib/theme'
 import AboutScreen from '@app/screens/AboutScreen'
 import { FavoritesScreen } from '@app/screens/FavoritesScreen'
@@ -44,10 +44,12 @@ export default function RootStackNavigator() {
    * Notes: setting animation: none combined with freezeOnBlur
    * on tab navigator leads to wrong renders on the lists.
    */
+  const statusBarOptions = useStatusBarScreenOptions()
   const screenOptions: NativeStackNavigationOptions = {
     freezeOnBlur: true,
     headerShown: false,
     animation: 'fade',
+    ...statusBarOptions,
   }
 
   const theme = serifs ? MainTheme : SansSerifTheme

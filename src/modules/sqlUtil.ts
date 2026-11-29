@@ -226,7 +226,7 @@ async function initializeDbConnection(): Promise<InnerDb> {
       await copyAsync({ from: appSqlUri, to: tmpSqlPath })
     }
 
-    new File(tmpManifestPath).write(JSON.stringify(appManifestObject))
+    await new File(tmpManifestPath).write(JSON.stringify(appManifestObject))
     await moveIntoPlace(tmpSqlPath, tmpManifestPath, currentSqlPath, currentManifestPath)
   } else {
     console.debug(
@@ -381,8 +381,10 @@ export async function backgroundCheckForRemoteUpdates(
     // "stream" isn't a valid type in React Native so we need to save it all to an in-memory buffer
     responseType: 'arraybuffer',
   })
+  // File.write() is async (expo-file-system 58+). Await it, or the validation open
+  // below races the write and opens a not-yet-written file -> "no such table: tags".
   const tmpSqlFile = new File(tmpSqlPath)
-  tmpSqlFile.write(new Uint8Array(responseBuffer))
+  await tmpSqlFile.write(new Uint8Array(responseBuffer))
 
   // Validate the downloaded file is a usable SQLite DB before swapping it in.
   // A bad download (HTML error page, truncated response) would otherwise replace
@@ -407,7 +409,7 @@ export async function backgroundCheckForRemoteUpdates(
   }
   await tmpDb.closeAsync()
 
-  new File(tmpManifestPath).write(JSON.stringify(remoteManifestContents))
+  await new File(tmpManifestPath).write(JSON.stringify(remoteManifestContents))
 
   // Move the validated download into place for the next launch to open. The current
   // session's connection is still open on currentSqlPath; deleting and replacing that
