@@ -154,9 +154,11 @@ Each of these fixed a real, recurring bug. Preserve them.
 - **Validate before adopting.** A download is opened and checked for a non-empty `tags`
   table (`SELECT COUNT(*)`); a missing/unreadable/zero-row DB is discarded, never staged.
   This is belt-and-suspenders with the server-side floors.
-- **`await` every `File.move()`.** `File.move()` is async; not awaiting it lets a following
-  `openDatabaseAsync` race the in-flight move and open a not-yet-written file (→ empty DB,
-  `no such table: tags`).
+- **`await` every `File.move()` and `File.write()`.** Both are async (`write()` since
+  expo-file-system 58; use `writeSync()` if you need it synchronous). Not awaiting one lets
+  a following `openDatabaseAsync` or `move()` race it and act on a not-yet-written file
+  (→ empty DB, `no such table: tags`). The un-awaited download write only failed
+  intermittently, under fresh-install startup load, so a manual refresh can look fine.
 - **Pass `{ overwrite: true }` to every `File.move()` onto a live path.** `File.move()`
   defaults to `overwrite: false` and *rejects* with `DestinationAlreadyExists` when the
   destination exists — on Android via
