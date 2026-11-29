@@ -107,8 +107,8 @@ case "${PLATFORM}" in
 
     # install app on simulator (required for Maestro's clearState to work)
     case "${BUILD_TYPE}" in
-      debug)   APP_PATH="ios/build/Build/Products/Debug-iphonesimulator/goodtags.app" ;;
-      *)       APP_PATH="ios/build/Build/Products/Release-iphonesimulator/goodtags.app" ;;
+      debug)   APP_PATH="$("$(dirname "$0")/ios-app-path.sh" Debug)" ;;
+      *)       APP_PATH="$("$(dirname "$0")/ios-app-path.sh" Release)" ;;
     esac
     if [ ! -d "${APP_PATH}" ]; then
       echo "error: app binary not found at ${APP_PATH}" >&2

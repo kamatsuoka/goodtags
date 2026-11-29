@@ -12,6 +12,6 @@ else
   UDID=$(xcrun simctl list devices | grep "    ${SIM} (" | grep -oE '[0-9A-F-]{36}' | head -1)
   xcrun simctl boot "$UDID" || true
   "$(dirname "$0")/open-simulator-viewer.sh" "$UDID"
-  xcrun simctl install "$UDID" "ios/build/Build/Products/${CONFIGURATION}-iphonesimulator/goodtags.app"
+  xcrun simctl install "$UDID" "$("$(dirname "$0")/ios-app-path.sh" "$CONFIGURATION")"
   xcrun simctl launch "$UDID" com.fogcitysingers.goodtags
 fi
