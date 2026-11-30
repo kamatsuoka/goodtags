@@ -4,8 +4,8 @@ import Tag from '../../../lib/models/Tag'
 import { render, store } from '../../../modules/test-utils'
 import TagListItem from '../../TagListItem'
 
-afterEach(() => {
-  cleanup()
+afterEach(async () => {
+  await cleanup()
   store.clearActions()
 })
 
@@ -14,7 +14,7 @@ afterEach(() => {
 // this is just a test to show that react-redux gets initialized okay,
 // there's no difference to the behavior of TagListItem.
 describe('TagListItem', () => {
-  it('should show dot when it was the last viewed tag', () => {
+  it('should show dot when it was the last viewed tag', async () => {
     const tag: Tag = {
       id: 1809,
       title: 'Lost',
@@ -28,7 +28,7 @@ describe('TagListItem', () => {
       videos: [],
       tracks: [],
     }
-    const rendered = render(
+    const rendered = await render(
       <TagListItem tag={tag} tagListType={TagListEnum.SearchResults} index={3} selected={true} />,
     )
     const textComponent = rendered.getByTestId('tagleft_1809')

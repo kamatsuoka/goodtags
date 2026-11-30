@@ -21,6 +21,6 @@ jest.mock('redux-persist', () => {
   }
 })
 
-test('renders correctly', () => {
-  render(<App />)
+test('renders correctly', async () => {
+  await render(<App />)
 })

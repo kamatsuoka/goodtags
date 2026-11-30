@@ -17,7 +17,7 @@ module.exports = {
     ].join(''),
   ],
   setupFiles: ['<rootDir>/node_modules/react-native-gesture-handler/jestSetup.js'],
-  setupFilesAfterEnv: ['<rootDir>/src/setupTests.ts', '@testing-library/jest-native/extend-expect'],
+  setupFilesAfterEnv: ['<rootDir>/src/setupTests.ts'],
   testPathIgnorePatterns: ['<rootDir>/e2e', '/node_modules/'],
   moduleNameMapper: {
     '^@app/(.*)$': '<rootDir>/src/$1',

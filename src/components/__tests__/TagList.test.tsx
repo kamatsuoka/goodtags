@@ -34,9 +34,9 @@ jest.mock('@app/store', () => {
 import { TagListEnum } from '@app/modules/tagLists'
 import { store } from '@app/store'
 
-test('renders TagList empty state', () => {
+test('renders TagList empty state', async () => {
   const listRef: any = { current: null }
-  const { getByText } = render(
+  const { getByText } = await render(
     <Provider store={store}>
       <NavigationContainer>
         <TagList emptyMessage="No tags" tagListType={TagListEnum.History} listRef={listRef} />

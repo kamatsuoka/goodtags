@@ -7,9 +7,9 @@ import {
   getDbConnection,
   refreshDbNow,
 } from '@app/modules/sqlUtil'
-import { setImmediate } from '@testing-library/react-native/build/helpers/timers'
 import { File } from 'expo-file-system'
 import * as SQLite from 'expo-sqlite'
+import { setImmediate } from 'timers'
 
 jest.mock('@app/modules/getUrl')
 
