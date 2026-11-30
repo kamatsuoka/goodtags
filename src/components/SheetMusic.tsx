@@ -2,12 +2,11 @@ import { useHeaderHeight, usePdfCache } from '@app/hooks'
 
 import { Text } from '@app/components/Text'
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native'
-import { Gesture, GestureDetector } from 'react-native-gesture-handler'
+import { GestureDetector, useTapGesture } from 'react-native-gesture-handler'
 import { Button } from 'react-native-paper'
 import PdfRendererView from 'react-native-pdf-renderer'
 import { EdgeInsets, useSafeAreaInsets } from 'react-native-safe-area-context'
 import WebView from 'react-native-webview'
-import { scheduleOnRN } from 'react-native-worklets'
 
 const isPdf = (uri: string) => uri.toLowerCase().endsWith('.pdf')
 const BACKGROUND_COLOR = '#fcfcff'
@@ -30,19 +29,18 @@ export default function SheetMusic(props: Props) {
   const { localPath, isLoading, error, retry } = usePdfCache(uri)
   const headerHeight = useHeaderHeight()
 
-  // Single tap gesture that only fires if not part of a pinch/pan
-  // and doesn't interfere with header buttons
-  const tap = Gesture.Tap()
-    .maxDuration(250)
-    .onEnd(event => {
+  // Single quick tap; a pinch/pan in the PDF view (handled natively) won't end as a tap.
+  // runOnJS: the callback runs on the JS thread, so no worklet hop is needed.
+  const tap = useTapGesture({
+    maxDuration: 250,
+    runOnJS: true,
+    onDeactivate: event => {
       // Don't handle taps in the header area to avoid blocking header button touches
-      if (event.y > headerHeight) {
-        scheduleOnRN(onPress)
+      if (!event.canceled && event.y > headerHeight) {
+        onPress()
       }
-    })
-
-  // Allow simultaneous gestures so PDF viewer can handle pinch/pan
-  const composed = Gesture.Simultaneous(tap)
+    },
+  })
 
   const pdfStyle = {
     ...styles.pdf,
@@ -85,7 +83,7 @@ export default function SheetMusic(props: Props) {
 
       if (localPath) {
         return (
-          <GestureDetector gesture={composed}>
+          <GestureDetector gesture={tap}>
             <View style={pdfStyle} testID="sheet_music_loaded">
               <PdfRendererView
                 source={localPath}

@@ -2,7 +2,6 @@
 import 'react-native-gesture-handler/jestSetup'
 
 // Extend expect (added also via jest.config but harmless)
-import '@testing-library/jest-native/extend-expect'
 
 // Render children immediately so PersistGate never triggers async state updates in tests.
 jest.mock('redux-persist/integration/react', () => ({

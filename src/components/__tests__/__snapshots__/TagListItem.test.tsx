@@ -4,7 +4,7 @@ import Tag from '../../../lib/models/Tag'
 import TagListItem from '../../TagListItem'
 
 describe('TagListItem', () => {
-  it('should show dot when it was the last viewed tag', () => {
+  it('should show dot when it was the last viewed tag', async () => {
     const tag: Tag = {
       tracks: [],
       videos: [],
@@ -18,7 +18,7 @@ describe('TagListItem', () => {
       posted: 'Mon, 26 Dec 2011',
       uri: 'https://www.barbershoptags.com/tags/Lost.jpg',
     }
-    const { getByTestId } = render(
+    const { getByTestId } = await render(
       <TagListItem tag={tag} tagListType={TagListEnum.SearchResults} index={3} selected={true} />,
     )
     expect(getByTestId('tagleft_1809').props.children).toEqual('•')
