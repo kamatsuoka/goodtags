@@ -7219,7 +7219,7 @@ __metadata:
     prettier-plugin-organize-imports: "npm:^4.3.0"
     react: "npm:19.3.0"
     react-native: "npm:0.88.1"
-    react-native-blob-util: "npm:~0.24.13"
+    react-native-blob-util: "npm:~1.1.1"
     react-native-device-info: "npm:^15.0.2"
     react-native-draggable-flatlist: "npm:^4.0.3"
     react-native-error-boundary: "npm:^3.1.0"
@@ -10590,15 +10590,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-blob-util@npm:~0.24.13":
-  version: 0.24.13
-  resolution: "react-native-blob-util@npm:0.24.13"
+"react-native-blob-util@npm:~1.1.1":
+  version: 1.1.1
+  resolution: "react-native-blob-util@npm:1.1.1"
   dependencies:
     base-64: "npm:1.0.0"
   peerDependencies:
     react: "*"
-    react-native: "*"
-  checksum: 10/36b23c38ba6a55fe42c0582f8c689331172cea52a7bdcd4c82ab807ac5a3660254bcf2d780b8228391e59f496794280c20d99beef039a3262f3eb32f932d6517
+    react-native: ">=0.84.0"
+  checksum: 10/7759927b19d9862ca01ad446e13a4b22da9345deb41fc80611f0ed57f3a0525acc70c1d92eb96159a370fe37d0ba68a7a30547b5b6b80e6f99d99b10910ac1a8
   languageName: node
   linkType: hard
 
