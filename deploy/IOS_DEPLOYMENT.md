@@ -16,8 +16,7 @@ This will:
 2. ✅ Clean previous builds
 3. ✅ Install CocoaPods dependencies
 4. ✅ Archive the app
-5. ✅ Export the IPA
-6. ✅ Upload to App Store Connect (if configured)
+5. ✅ Export and upload to App Store Connect
 
 ## Available Scripts
 
@@ -57,46 +56,23 @@ yarn ios:bump
 This syncs the marketing version from package.json to iOS and bumps the build number.
 Normally you don't need this since `ios:deploy` does it automatically.
 
-## Setup for Automatic Upload
+## Upload to App Store Connect
 
-To enable automatic upload to App Store Connect, you need to configure App Store Connect API credentials.
+`deploy/ExportOptions.plist` sets `destination` to `upload`, so the export step signs the
+build and uploads it directly, using the Apple ID signed into Xcode (Xcode → Settings →
+Accounts). No API key is needed, and no IPA is written locally. The build shows up in
+TestFlight once App Store Connect finishes processing it.
 
-### Option 1: Using App Store Connect API (Recommended)
+The export prints `Upload Symbols Failed` warnings for `React.framework`,
+`ReactNativeDependencies.framework` and `hermesvm.framework`. These are expected: React
+Native ships them prebuilt without dSYMs. They don't affect the upload; crash reports just
+won't be symbolicated inside those frameworks.
 
-1. **Create an API Key:**
-   - Go to [App Store Connect](https://appstoreconnect.apple.com/)
-   - Users and Access → Keys → App Store Connect API
-   - Click "+" to generate a new key
-   - Give it "Admin" or "App Manager" role
-   - Download the `.p8` file
+### Manual upload
 
-2. **Set Environment Variables:**
-
-   Add to your `~/.bash_profile` or `~/.zshrc`:
-
-   ```bash
-   export APP_STORE_API_KEY="YOUR_KEY_ID"
-   export APP_STORE_API_ISSUER="YOUR_ISSUER_ID"
-   export APP_STORE_API_KEY_PATH="/path/to/AuthKey_XXXXX.p8"
-   ```
-
-3. **Reload your shell:**
-   ```bash
-   source ~/.bash_profile  # or ~/.zshrc
-   ```
-
-### Option 2: Manual Upload
-
-If automatic upload fails or you prefer manual upload:
-
-1. **Using Xcode Organizer:**
-   - Open Xcode
-   - Window → Organizer → Archives
-   - Select the archive and click "Distribute App"
-
-2. **Using Transporter App:**
-   - Download Transporter from the Mac App Store
-   - Drag and drop the IPA file: `ios/build/ipa/goodtags.ipa`
+If the upload fails, the archive is still in Xcode → Window → Organizer → Archives.
+Select it and click **Distribute App**. Don't re-run `yarn ios:deploy` for this: it would
+bump the build number again.
 
 ## Troubleshooting
 
@@ -113,8 +89,8 @@ If automatic upload fails or you prefer manual upload:
 2. **Reinstall pods:**
    ```bash
    cd ios
-   pod deintegrate
-   pod install
+   bundle exec pod deintegrate
+   bundle exec pod install
    ```
 
 ### Signing Issues
@@ -129,7 +105,8 @@ If automatic upload fails or you prefer manual upload:
 
 ### Upload Fails
 
-If the automated upload fails, the script will provide the IPA location for manual upload.
+If the upload fails, the script stops with the xcodebuild exit status. Upload the archive
+from Xcode's Organizer (see [Manual upload](#manual-upload)).
 
 ## Workflow Example
 

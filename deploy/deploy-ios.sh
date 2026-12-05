@@ -16,6 +16,8 @@ SCHEME="goodtags"
 "$SCRIPT_DIR/../scripts/refresh-bundled-db.sh" ||
   echo "Warning: could not refresh bundled DB; building with the committed copy."
 WORKSPACE="$IOS_DIR/goodtags.xcworkspace"
+# ExportOptions.plist sets destination=upload, so the export step uploads straight
+# to App Store Connect; this folder only receives export logs, never an IPA.
 EXPORT_PATH="$IOS_DIR/build/ipa"
 
 # Archive into the Xcode Organizer's date-based folder structure so builds show
@@ -54,7 +56,9 @@ xcodebuild clean \
 # Step 3: Install/update CocoaPods
 echo -e "\n${YELLOW}Step 3: Installing CocoaPods dependencies...${NC}"
 cd "$IOS_DIR"
-pod install
+# Use the Gemfile's CocoaPods (like `yarn pods`); a bare `pod` may be a different
+# install (e.g. Homebrew's) that rewrites every checksum in Podfile.lock.
+bundle exec pod install
 
 # Step 4: Archive the app
 echo -e "\n${YELLOW}Step 4: Archiving the app (this may take a while)...${NC}"
@@ -81,40 +85,29 @@ fi
 
 echo -e "${GREEN}✓ Archive created successfully${NC}"
 
-# Step 5: Export the IPA
-echo -e "\n${YELLOW}Step 5: Exporting IPA...${NC}"
+# Step 5: Export and upload to App Store Connect
+# With destination=upload (ExportOptions.plist), -exportArchive signs the build and
+# uploads it using the Apple ID signed into Xcode. No IPA is written, so success is
+# xcodebuild's exit status. Never retry this command: a retry is a second upload.
+echo -e "\n${YELLOW}Step 5: Exporting and uploading to App Store Connect...${NC}"
+pretty() { if command -v xcpretty >/dev/null; then xcpretty; else cat; fi; }
+set +e
 xcodebuild -exportArchive \
   -archivePath "$ARCHIVE_PATH" \
   -exportPath "$EXPORT_PATH" \
   -exportOptionsPlist "$SCRIPT_DIR/ExportOptions.plist" \
-  -allowProvisioningUpdates \
-  | xcpretty || xcodebuild -exportArchive \
-    -archivePath "$ARCHIVE_PATH" \
-    -exportPath "$EXPORT_PATH" \
-    -exportOptionsPlist "$SCRIPT_DIR/ExportOptions.plist" \
-    -allowProvisioningUpdates
+  -allowProvisioningUpdates | pretty
+EXPORT_STATUS=${PIPESTATUS[0]}
+set -e
 
-if [ ! -f "$EXPORT_PATH/$SCHEME.ipa" ]; then
-  echo -e "${RED}Export failed!${NC}"
+if [ "$EXPORT_STATUS" -ne 0 ]; then
+  echo -e "${RED}Export/upload failed (xcodebuild exit $EXPORT_STATUS).${NC}"
+  echo -e "The archive is in Xcode → Window → Organizer → Archives; use Distribute App to retry."
   exit 1
 fi
-
-echo -e "${GREEN}✓ IPA exported successfully${NC}"
-
-# Step 6: Upload to App Store Connect
-echo -e "\n${YELLOW}Step 6: Uploading to App Store Connect...${NC}"
-xcrun altool --upload-app \
-  --type ios \
-  --file "$EXPORT_PATH/$SCHEME.ipa" \
-  --apiKey "$APP_STORE_API_KEY" \
-  --apiIssuer "$APP_STORE_API_ISSUER" \
-  || echo -e "${YELLOW}Note: Upload failed. You may need to configure API keys or use Application Loader.${NC}"
 
 echo -e "\n${GREEN}========================================${NC}"
 echo -e "${GREEN}Deployment Complete!${NC}"
 echo -e "${GREEN}========================================${NC}"
 echo -e "Archive: ${ARCHIVE_PATH}"
-echo -e "IPA: ${EXPORT_PATH}/${SCHEME}.ipa"
-echo -e "\nIf automatic upload failed, you can manually upload using:"
-echo -e "1. Xcode → Window → Organizer → Archives"
-echo -e "2. Or use Transporter app with the IPA file"
+echo -e "Uploaded to App Store Connect; it appears in TestFlight after processing."
