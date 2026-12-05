@@ -33,7 +33,12 @@ jobs:
       - name: lint the app
         shell: bash
         run: |
-          yarn run eslint src
+          yarn lint
+      - name: check formatting
+        shell: bash
+        # eslint covers JS/TS; this also covers markdown, YAML and JSON
+        run: |
+          yarn format:check
 
   test-py:
     runs-on: 'ubuntu-latest'
