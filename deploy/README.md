@@ -53,6 +53,20 @@ yarn android:deploy
 
 ## 🔄 Typical Workflows
 
+> **Deploy from a release branch, not `main`.** The deploy scripts commit the build-number
+> bump and tag it (`ios-<n>`, `android-<n>`), but `main` only accepts changes through pull
+> requests. Run the deploys on a branch, then push the branch and tags and open a PR:
+>
+> ```bash
+> git checkout -b release-<version>
+> # ...bump version / run deploys (below)...
+> git push -u origin release-<version>
+> git push origin --tags
+> gh pr create
+> ```
+>
+> Merge the PR with a **merge commit**, not squash, so the tagged commits end up on `main`.
+
 ### Regular Deployment (Most Common)
 
 **iOS:**
