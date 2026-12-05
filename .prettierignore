@@ -9,3 +9,4 @@ android/
 ios/
 keystores/
 patches/
+src/assets/generated_db/

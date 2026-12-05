@@ -11,6 +11,7 @@ yarn ios:deploy
 ```
 
 This will:
+
 1. ✅ Bump the build number automatically
 2. ✅ Clean previous builds
 3. ✅ Install CocoaPods dependencies
@@ -27,6 +28,7 @@ yarn ios:deploy
 ```
 
 This automatically:
+
 - Bumps `CURRENT_PROJECT_VERSION` (iOS build number)
 - Syncs `MARKETING_VERSION` from package.json
 - Builds and uploads to TestFlight
@@ -101,6 +103,7 @@ If automatic upload fails or you prefer manual upload:
 ### Build Fails
 
 1. **Clean build folders:**
+
    ```bash
    cd ios
    rm -rf build/

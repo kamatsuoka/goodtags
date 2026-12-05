@@ -6,13 +6,13 @@ appId: com.fogcitysingers.goodtags
 
 # search form
 - tapOn:
-    text: "tab_search"
+    text: 'tab_search'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-search-01-form
 
 # search results
 - tapOn:
     id: search_input
-- inputText: "moonlight"
+- inputText: 'moonlight'
 - pressKey: Enter
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-search-02-results
 
@@ -21,7 +21,7 @@ appId: com.fogcitysingers.goodtags
     text: moonlight
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-search-03-revise
 - tapOn:
-    text: "4"
+    text: '4'
 - tapOn:
     text: tracks
 - tapOn:

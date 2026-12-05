@@ -4,14 +4,14 @@ appId: com.fogcitysingers.goodtags
 # Entry/Exit: home screen (home tab)
 
 - tapOn:
-    id: "popular"
+    id: 'popular'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-popular-01-main
 
 - runFlow:
     file: _collection.yaml
     env:
-        NAME: popular
-        SEQ: ${SEQ}
+      NAME: popular
+      SEQ: ${SEQ}
 
 - tapOn:
-    text: "tab_home"
+    text: 'tab_home'

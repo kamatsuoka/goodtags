@@ -6,7 +6,7 @@ appId: com.fogcitysingers.goodtags
 
 # first tag, add to favorites
 - tapOn:
-    id: "title_.*"
+    id: 'title_.*'
     index: 0
 - extendedWaitUntil:
     visible:
@@ -35,21 +35,21 @@ appId: com.fogcitysingers.goodtags
 
 # sort
 - tapOn:
-    id: "menu"
+    id: 'menu'
 - tapOn:
-    id: "sort"
+    id: 'sort'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-${NAME}-07-sorted
 
 # clear
 - tapOn:
-    id: "menu"
+    id: 'menu'
 - tapOn:
-    id: "clear"
+    id: 'clear'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-${NAME}-08-cleared
 
 # reload
 - tapOn:
-    id: "menu"
+    id: 'menu'
 - tapOn:
-    id: "reload"
+    id: 'reload'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-${NAME}-09-reloaded

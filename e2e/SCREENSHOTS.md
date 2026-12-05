@@ -54,7 +54,7 @@ yarn android:screenshots:release pixel7
 # physical device (android only)
 To run screenshots on a physical android device connected by usb:
 
-yarn android:screenshots[:release] device  
+yarn android:screenshots[:release] device
 ```
 
 ## how it works
@@ -66,14 +66,16 @@ to add or change screenshots, edit that YAML file. available commands: `tapOn`, 
 ## android setup
 
 start an emulator first:
+
 ```bash
 emulator -avd Pixel_9   # or whatever avd you have
 ```
+
 then run `yarn android:screenshots`.
 
 You can list available emulators with `emulator -list-avds`.
 
-(Note: you can also just run any of the `yarn screenshots:*` scripts and that will 
+(Note: you can also just run any of the `yarn screenshots:*` scripts and that will
 launch the requested emulator, but due to timing issues it may to start the app.
 In that case, you can just run the script again.)
 

@@ -66,11 +66,11 @@ fallback (see `buildSqlParts` in `searchutil.ts`).
 On-disk layout (under `${documentDirectory}SQLite/`, i.e. app `filesDir` on Android /
 `Documents` on iOS):
 
-| File | Purpose |
-| --- | --- |
-| `tags_db.sqlite` | the current database (`TAGS_DB_NAME`) |
-| `manifest.json` | the manifest for the current DB (`MANIFEST_NAME`) |
-| `*.tmp` | transient staging files during a download; renamed into place or deleted |
+| File             | Purpose                                                                  |
+| ---------------- | ------------------------------------------------------------------------ |
+| `tags_db.sqlite` | the current database (`TAGS_DB_NAME`)                                    |
+| `manifest.json`  | the manifest for the current DB (`MANIFEST_NAME`)                        |
+| `*.tmp`          | transient staging files during a download; renamed into place or deleted |
 
 **Seeding** (`initializeDbConnection`): the app ships a copy of the DB and manifest at
 `src/assets/generated_db/`. On launch it copies them into local storage if either is
@@ -93,7 +93,7 @@ Under normal operation the connection isn't swapped while the app runs. It can b
   from scratch (recovering a broken first-launch seed without needing an app restart).
 
 Both writers install through `installConnection()`, which owns the clear-on-failure rule.
-That belongs to the *slot*, not to either writer: a rejected promise left memoized would
+That belongs to the _slot_, not to either writer: a rejected promise left memoized would
 be replayed by every later caller, and only an app restart would recover. The clear is
 guarded on identity (`dbConnectionPromise === attempt`) so a doomed initialization that
 finishes late can't discard a healthy connection a refresh installed meanwhile.
@@ -131,19 +131,19 @@ Both the startup check and the manual refresh go through a single serialized cha
 (`checkForRemoteUpdate`), so two update runs can never write the same `*.tmp` file at once
 and a forced refresh can't be silently satisfied by an in-flight non-forced check.
 
-`checkForRemoteUpdate` is also the one place that decides what a *failure* means: it never
+`checkForRemoteUpdate` is also the one place that decides what a _failure_ means: it never
 rejects, mapping any error to `Unavailable`. Both callers want that same answer — the
 startup check has nowhere to report an error, and the manual refresh shows the same
 snackbar whether the download 404'd or came back corrupt — so keeping it there stops each
 layer from re-catching and re-logging the same event in its own words. The exported
 `backgroundCheckForRemoteUpdates` still rejects; that's what the chain wraps.
 
-## Invariants and gotchas (the *why*)
+## Invariants and gotchas (the _why_)
 
 Each of these fixed a real, recurring bug. Preserve them.
 
 - **`useNewConnection: true`** (`DB_OPEN_OPTIONS`). expo-sqlite caches connections by
-  database *name*. Because we delete and move the DB file on disk and reopen the same
+  database _name_. Because we delete and move the DB file on disk and reopen the same
   name, a cached connection can point at a pre-move file and report `no such table: tags`
   against a perfectly valid DB. A fresh connection every open reflects what's on disk now.
 - **`finalizeUnusedStatementsBeforeClosing: false`** (`DB_OPEN_OPTIONS`). FTS finalizes
@@ -157,7 +157,7 @@ Each of these fixed a real, recurring bug. Preserve them.
   module goes through the one `openConnection(name)` helper, so this and the two
   `DB_OPEN_OPTIONS` invariants above can't be dropped by a new call site.
 - **Never set `Accept-Encoding` manually** on the download. iOS/Android only transparently
-  decompress gzip when the *platform* added the header. Setting it ourselves disables that,
+  decompress gzip when the _platform_ added the header. Setting it ourselves disables that,
   so we'd write raw gzipped bytes and SQLite would fail with `no such table`.
 - **Validate before adopting.** A download is opened and checked for a non-empty `tags`
   table (`SELECT COUNT(*)`); a missing/unreadable/zero-row DB is discarded, never staged.
@@ -168,14 +168,14 @@ Each of these fixed a real, recurring bug. Preserve them.
   (→ empty DB, `no such table: tags`). The un-awaited download write only failed
   intermittently, under fresh-install startup load, so a manual refresh can look fine.
 - **Pass `{ overwrite: true }` to every `File.move()` onto a live path.** `File.move()`
-  defaults to `overwrite: false` and *rejects* with `DestinationAlreadyExists` when the
+  defaults to `overwrite: false` and _rejects_ with `DestinationAlreadyExists` when the
   destination exists — on Android via
   `if (!spec.overwrite) throw DestinationAlreadyExistsException()` in
   `fsops/CopyMoveStrategy.kt`, on iOS by falling through to `FileManager.moveItem`.
   This is a nasty one to test: the destination is absent only on a **first launch**, so
   omitting the option passes on a fresh install and breaks staging on **every upgrading
   device**. Both writers go through `moveIntoPlace()`, which is where the option (and the
-  `await` rule above) lives. Note it is *not* an atomic replace — the native side deletes
+  `await` rule above) lives. Note it is _not_ an atomic replace — the native side deletes
   the destination and then moves — so a crash mid-call can still leave the DB moved and
   the manifest not; that mismatch just triggers a re-seed on the next launch.
 
@@ -187,7 +187,7 @@ Each of these fixed a real, recurring bug. Preserve them.
 - **Transient extra copy on disk.** When an update is staged, the current file is deleted
   and replaced while a connection still has it open. On POSIX (iOS/Android) the old inode
   (~3.6 MB) stays alive until that connection closes — so during such a session there are
-  briefly *two* copies: the new file plus the old, now-unlinked inode. It's reclaimed when
+  briefly _two_ copies: the new file plus the old, now-unlinked inode. It's reclaimed when
   the process exits (next launch).
 - **Force-refresh connection leak.** `refreshDbNow` reopens by reassigning the singleton
   and **drops the old connection without closing it** (closing mid-query is the FTS
@@ -224,7 +224,7 @@ What upgrading would involve, roughly in order:
    content (or use `INSERT INTO tags_fts(tags_fts) VALUES('rebuild')`). No on-device
    triggers needed — the DB is built once and read-only.
 2. **Schema version bump** — `LATEST_SCHEMA_VERSION` (py) and `VALID_SCHEMA_VERSION` (ts)
-   `1 → 2`. Even though fts5 *might* be query-compatible with old clients, you can't assume
+   `1 → 2`. Even though fts5 _might_ be query-compatible with old clients, you can't assume
    every shipped app build had fts5 enabled in its (older) expo-sqlite; the version bump is
    the mechanism that means you never have to reason about that.
 3. **Rollout strategy — the real decision.** The manifest maps `version → filename` and the
@@ -238,11 +238,11 @@ What upgrading would involve, roughly in order:
      updated.
 4. **Re-bundle the seed asset** as v2 (fts5) so fresh installs seed fts5. The on-device
    filename is version-agnostic (`tags_db.sqlite`), so nothing renames locally.
-5. **Client query** — probably no change required, but two behavioral points to *validate*:
+5. **Client query** — probably no change required, but two behavioral points to _validate_:
    - **Tokenizer change is both the payoff and the main risk.** fts4 defaults to ASCII
      `simple`; fts5 defaults to `unicode61`, which folds diacritics and case — so accented
      titles/arrangers become searchable and matching is case-insensitive, but results
-     *change*, so spot-check. The existing `OR tags.title LIKE ?` fallback cushions
+     _change_, so spot-check. The existing `OR tags.title LIKE ?` fallback cushions
      surprises.
    - fts5 treats uppercase bareword `AND`/`OR`/`NOT`/`NEAR` as operators; the query is
      already sanitized to `[a-zA-Z0-9 ]`, so the only residual edge is those words typed in
@@ -268,12 +268,12 @@ step 3.
 
 ## Key files
 
-| File | Role |
-| --- | --- |
-| `src/modules/sqlUtil.ts` | connection lifecycle, seeding, remote update, force refresh |
-| `src/modules/searchutil.ts` | query building and search execution |
-| `src/constants/sql.ts` | names, URLs, schema version, manifest type |
-| `src/screens/DataScreen.tsx` | the manual "refresh" control |
-| `scripts/fetch_search_database.py` | server-side DB generation + manifest |
-| `.github/workflows/generate_offline_search_database.yml` | daily generation schedule |
-| `src/modules/__tests__/sqlUtil.test.ts` | regression tests for the invariants above |
+| File                                                     | Role                                                        |
+| -------------------------------------------------------- | ----------------------------------------------------------- |
+| `src/modules/sqlUtil.ts`                                 | connection lifecycle, seeding, remote update, force refresh |
+| `src/modules/searchutil.ts`                              | query building and search execution                         |
+| `src/constants/sql.ts`                                   | names, URLs, schema version, manifest type                  |
+| `src/screens/DataScreen.tsx`                             | the manual "refresh" control                                |
+| `scripts/fetch_search_database.py`                       | server-side DB generation + manifest                        |
+| `.github/workflows/generate_offline_search_database.yml` | daily generation schedule                                   |
+| `src/modules/__tests__/sqlUtil.test.ts`                  | regression tests for the invariants above                   |

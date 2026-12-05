@@ -8,13 +8,13 @@ appId: com.fogcitysingers.goodtags
 # Entry: popular list screen (end state of db-swap-launch.yaml)
 
 - tapOn:
-    text: "tab_search"
+    text: 'tab_search'
 - tapOn:
     id: search_input
-- inputText: "love"
+- inputText: 'love'
 - pressKey: Enter
 # Results visible => the post-swap query succeeded
 - extendedWaitUntil:
     visible:
-      id: "title_.*"
+      id: 'title_.*'
     timeout: 15000

@@ -4,7 +4,7 @@ appId: com.fogcitysingers.goodtags
 # Entry/Exit: home screen (home tab)
 
 - tapOn:
-    id: "random"
+    id: 'random'
 - extendedWaitUntil:
     visible:
       id: sheet_music_loaded
@@ -14,7 +14,7 @@ appId: com.fogcitysingers.goodtags
 
 # shuffled random tag
 - tapOn:
-    id: "tag_shuffle"
+    id: 'tag_shuffle'
 - extendedWaitUntil:
     visible:
       id: sheet_music_loaded
@@ -24,4 +24,4 @@ appId: com.fogcitysingers.goodtags
 - tapOn:
     id: back_button
 - tapOn:
-    text: "tab_home"
+    text: 'tab_home'

@@ -4,12 +4,12 @@ appId: com.fogcitysingers.goodtags
 # Entry/Exit: home tab
 
 - tapOn:
-    id: "popular"
+    id: 'popular'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-sheet-music-01-popular
 
 # sheet music (tap first tag in popular list)
 - tapOn:
-    id: "title_.*"
+    id: 'title_.*'
     index: 0
 - extendedWaitUntil:
     visible:
@@ -20,7 +20,7 @@ appId: com.fogcitysingers.goodtags
 
 # next tag
 - tapOn:
-    id: "tag_next"
+    id: 'tag_next'
 - extendedWaitUntil:
     visible:
       id: sheet_music_loaded
@@ -30,7 +30,7 @@ appId: com.fogcitysingers.goodtags
 
 # back to original tag
 - tapOn:
-    id: "tag_prev"
+    id: 'tag_prev'
 - extendedWaitUntil:
     visible:
       id: sheet_music_loaded
@@ -39,27 +39,27 @@ appId: com.fogcitysingers.goodtags
 
 # open FAB menu
 - tapOn:
-    id: "tag_menu"
+    id: 'tag_menu'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-sheet-music-04-menu
 
 # tag info bottom sheet
 - tapOn:
-    id: "fab_tag_info"
+    id: 'fab_tag_info'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-sheet-music-05-tag-info
 - tapOn:
-    point: "50%, 10%"
+    point: '50%, 10%'
 
 # labels screen (TagLabels)
 - tapOn:
-    id: "tag_menu"
+    id: 'tag_menu'
 - tapOn:
-    id: "fab_labels"
+    id: 'fab_labels'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-sheet-music-06-labels
 
 # create label "popular" from the sheet music screen
 - tapOn:
-    text: "new label"
-- inputText: "popular"
+    text: 'new label'
+- inputText: 'popular'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-sheet-music-07-create-label
 - pressKey: Enter
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-sheet-music-08-labels-popular
@@ -68,37 +68,37 @@ appId: com.fogcitysingers.goodtags
 
 # tracks bottom sheet
 - tapOn:
-    id: "tag_menu"
+    id: 'tag_menu'
 - tapOn:
-    id: "fab_tracks"
+    id: 'fab_tracks'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-sheet-music-09-tracks
 - tapOn:
-    point: "50%, 10%"
+    point: '50%, 10%'
 
 # videos
 - tapOn:
-    id: "tag_menu"
+    id: 'tag_menu'
 - tapOn:
-    id: "fab_videos"
+    id: 'fab_videos'
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible:
-        text: "Play video"
-    timeout: 30000    
+      text: 'Play video'
+    timeout: 30000
 - waitForAnimationToEnd
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-sheet-music-10-videos
 - swipe:
-    start: "75%, 55%"
-    end: "25%, 55%"
+    start: '75%, 55%'
+    end: '25%, 55%'
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible:
-        text: "Play video"
-    timeout: 30000    
+      text: 'Play video'
+    timeout: 30000
 - waitForAnimationToEnd
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-sheet-music-11-videos-next
 - tapOn:
-    id: back_button    
+    id: back_button
 - setOrientation: LANDSCAPE_LEFT
 - waitForAnimationToEnd
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-sheet-music-12-landscape
@@ -108,4 +108,4 @@ appId: com.fogcitysingers.goodtags
 - tapOn:
     id: back_button
 - tapOn:
-    text: "tab_home"
+    text: 'tab_home'

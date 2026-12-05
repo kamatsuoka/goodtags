@@ -22,8 +22,8 @@ appId: com.fogcitysingers.goodtags
 # Query the DB via the popular list (may run pre- or post-swap depending on
 # download timing; either way it must succeed)
 - tapOn:
-    id: "popular"
+    id: 'popular'
 - extendedWaitUntil:
     visible:
-      id: "title_.*"
+      id: 'title_.*'
     timeout: 20000

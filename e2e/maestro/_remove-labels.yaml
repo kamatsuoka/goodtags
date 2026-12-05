@@ -4,21 +4,21 @@ appId: com.fogcitysingers.goodtags
 # Entry/Exit: home screen (home tab)
 
 - tapOn:
-    id: "labels"
+    id: 'labels'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-remove-labels-01-main
 
 - tapOn:
-    id: "menu"
+    id: 'menu'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-remove-labels-02-menu
 
 - tapOn:
-    id: "remove-all"
+    id: 'remove-all'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-remove-labels-03-confirm
 
 - tapOn:
-    id: "remove-labels-confirm"
+    id: 'remove-labels-confirm'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-remove-labels-04-removed
 
 - tapOn:
-    text: "tab_home"
+    text: 'tab_home'
 - waitForAnimationToEnd

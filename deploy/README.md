@@ -5,11 +5,13 @@ Automated deployment scripts for both iOS (App Store) and Android (Google Play).
 ## Quick Start
 
 ### iOS Deployment
+
 ```bash
 yarn ios:deploy
 ```
 
 ### Android Deployment
+
 ```bash
 # First time only: Set up release signing
 yarn android:signing
@@ -27,38 +29,40 @@ yarn android:deploy
 
 ### Version Management
 
-| Command | Description |
-|---------|-------------|
-| `yarn package:bump patch` | Bump patch version in package.json (4.0.1 → 4.0.2) |
-| `yarn package:bump minor` | Bump minor version in package.json (4.0.1 → 4.1.0) |
-| `yarn package:bump major` | Bump major version in package.json (4.0.1 → 5.0.0) |
-| `yarn ios:bump` | Sync version from package.json + bump iOS build number |
-| `yarn android:bump` | Bump Android version code |
+| Command                   | Description                                            |
+| ------------------------- | ------------------------------------------------------ |
+| `yarn package:bump patch` | Bump patch version in package.json (4.0.1 → 4.0.2)     |
+| `yarn package:bump minor` | Bump minor version in package.json (4.0.1 → 4.1.0)     |
+| `yarn package:bump major` | Bump major version in package.json (4.0.1 → 5.0.0)     |
+| `yarn ios:bump`           | Sync version from package.json + bump iOS build number |
+| `yarn android:bump`       | Bump Android version code                              |
 
 ### iOS Commands
 
-| Command | Description |
-|---------|-------------|
+| Command           | Description                                      |
+| ----------------- | ------------------------------------------------ |
 | `yarn ios:deploy` | Full iOS deployment (auto-bumps build + uploads) |
 
 ### Android Commands
 
-| Command | Description |
-|---------|-------------|
-| `yarn android:deploy` | Full Android deployment (auto-bumps versionCode + builds AAB) |
-| `./deploy/deploy-android.sh --apk` | Build APK instead of AAB (for testing) |
-| `yarn android:signing` | Set up release signing (first-time setup) |
+| Command                            | Description                                                   |
+| ---------------------------------- | ------------------------------------------------------------- |
+| `yarn android:deploy`              | Full Android deployment (auto-bumps versionCode + builds AAB) |
+| `./deploy/deploy-android.sh --apk` | Build APK instead of AAB (for testing)                        |
+| `yarn android:signing`             | Set up release signing (first-time setup)                     |
 
 ## 🔄 Typical Workflows
 
 ### Regular Deployment (Most Common)
 
 **iOS:**
+
 ```bash
 yarn ios:deploy  # Auto-bumps build number and uploads
 ```
 
 **Android:**
+
 ```bash
 yarn android:deploy  # Auto-bumps versionCode and builds AAB
 ```
@@ -79,12 +83,14 @@ yarn android:deploy
 ### Testing Locally
 
 **iOS:**
+
 ```bash
 # Build and test in simulator
 yarn ios
 ```
 
 **Android:**
+
 ```bash
 # Build APK and install on device
 yarn android:deploy --apk
@@ -95,10 +101,10 @@ adb install -r android/app/build/outputs/apk/release/app-release.apk
 
 The app uses consistent versioning across platforms:
 
-| Platform | Version Name | Build Number | Source |
-|----------|--------------|--------------|--------|
-| **iOS** | MARKETING_VERSION (e.g., "4.0.1") | CURRENT_PROJECT_VERSION (e.g., 104) | package.json → project.pbxproj |
-| **Android** | versionName (e.g., "4.0.1") | versionCode (e.g., 1) | package.json → build.gradle |
+| Platform    | Version Name                      | Build Number                        | Source                         |
+| ----------- | --------------------------------- | ----------------------------------- | ------------------------------ |
+| **iOS**     | MARKETING_VERSION (e.g., "4.0.1") | CURRENT_PROJECT_VERSION (e.g., 104) | package.json → project.pbxproj |
+| **Android** | versionName (e.g., "4.0.1")       | versionCode (e.g., 1)               | package.json → build.gradle    |
 
 - **Version Name** (4.0.1) = User-facing version, synced via `package.json`
 - **Build Numbers** = Platform-specific, auto-incremented with each build
@@ -119,9 +125,11 @@ The app uses consistent versioning across platforms:
 ### Android Setup
 
 1. **Generate Release Keystore:**
+
    ```bash
    yarn android:signing
    ```
+
    This will:
    - Generate a release keystore
    - Create keystore.properties
@@ -136,13 +144,17 @@ The app uses consistent versioning across platforms:
 ## 🛠️ Manual Steps After Automated Build
 
 ### iOS
+
 After `yarn ios:deploy` completes:
+
 - If automatic upload fails, use Xcode Organizer or Transporter app
 - Submit for review in App Store Connect
 - Configure release details and screenshots
 
 ### Android
+
 After `yarn android:deploy` completes:
+
 1. Go to [Google Play Console](https://play.google.com/console)
 2. Select your app
 3. Choose a testing track or production
@@ -152,6 +164,7 @@ After `yarn android:deploy` completes:
 ## 🐛 Troubleshooting
 
 ### iOS Build Fails
+
 ```bash
 cd ios
 pod deintegrate
@@ -161,6 +174,7 @@ rm -rf ~/Library/Developer/Xcode/DerivedData/goodtags-*
 ```
 
 ### Android Build Fails
+
 ```bash
 cd android
 ./gradlew clean
@@ -172,6 +186,7 @@ rm -rf .gradle build app/build
 **iOS:** Check Xcode → Settings → Accounts → Manage Certificates
 
 **Android:** Verify keystore exists and properties are correct
+
 ```bash
 ls -la android/app/*.keystore
 cat android/keystore.properties
@@ -194,11 +209,13 @@ cat android/keystore.properties
 ## 📚 Resources
 
 ### iOS
+
 - [App Store Connect](https://appstoreconnect.apple.com/)
 - [TestFlight](https://developer.apple.com/testflight/)
 - [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
 
 ### Android
+
 - [Google Play Console](https://play.google.com/console)
 - [Publishing Overview](https://developer.android.com/studio/publish)
 - [App Signing](https://developer.android.com/studio/publish/app-signing)
@@ -206,5 +223,6 @@ cat android/keystore.properties
 ## 🆘 Need Help?
 
 See platform-specific guides:
+
 - [iOS Deployment Guide](./DEPLOYMENT.md)
 - [Android Deployment Guide](./ANDROID_DEPLOYMENT.md)
