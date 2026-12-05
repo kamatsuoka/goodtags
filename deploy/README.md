@@ -161,7 +161,7 @@ The app uses consistent versioning across platforms:
 
 After `yarn ios:deploy` completes:
 
-- If automatic upload fails, use Xcode Organizer or Transporter app
+- If the upload fails, use Distribute App in Xcode Organizer on the archive
 - Submit for review in App Store Connect
 - Configure release details and screenshots
 
