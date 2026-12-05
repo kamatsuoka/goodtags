@@ -3,4 +3,3 @@
 - Efficiency: force-refresh always re-downloads; failed init re-seeds per call; refresh leaks the old handle. All three are the deliberate, documented intent of the commits (Make the Data-page refresh a force refresh, Recover from DB initialization failures…). Adding cooldowns would change behavior.
 - __resetDbStateForTest → jest.resetModules() and the ~100 lines of duplicated mock factories in the 1050-line test file. Both are genuine, but they're a test-harness refactor with real regression risk against a suite that currently encodes several hard-won bug fixes.
 - The _backup.yaml e2e change grafts a ~3.6 MB download onto the favorites screenshot flow. Where that belongs is an e2e-organization judgment, not a code cleanup.
-

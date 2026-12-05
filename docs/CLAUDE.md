@@ -16,3 +16,15 @@ it describes — when you change that area, update the doc in the same PR.
 - [background.md](background.md) — narrative history of the project. Not technical.
 - [FAQ.md](FAQ.md) — user-facing FAQ.
 - [v2.md](v2.md) — summary of features introduced in v2.
+
+## Linting and formatting
+
+CI fails on lint errors or unformatted files, and the pre-commit hooks check the same
+things locally:
+
+- `yarn lint` — ESLint on all JS/TS (including Prettier formatting, via
+  `eslint-plugin-prettier`).
+- `yarn format:check` — Prettier on everything else it formats: markdown, YAML (including
+  the Maestro flows) and JSON. Run `yarn format` to fix.
+
+`src/assets/generated_db/` is excluded because `scripts/refresh-bundled-db.sh` regenerates it.

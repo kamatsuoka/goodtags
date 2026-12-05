@@ -11,9 +11,22 @@ repos:
     hooks:
       - id: eslint
         name: eslint
-        entry: yarn run eslint
+        # --no-warn-ignored: skip quietly when a staged file is in eslint.config.js ignores
+        entry: yarn run eslint --no-warn-ignored
         language: system
         types: [file]
         files: \.(ts|tsx|js|jsx)$
+        pass_filenames: true
+        verbose: true
+  - repo: local
+    hooks:
+      # JS/TS formatting is checked by eslint (eslint-plugin-prettier); this
+      # covers everything else Prettier formats. Fix with `yarn format`.
+      - id: prettier
+        name: prettier
+        entry: yarn run prettier --check --ignore-unknown
+        language: system
+        types: [file]
+        files: \.(md|ya?ml|json)$
         pass_filenames: true
         verbose: true

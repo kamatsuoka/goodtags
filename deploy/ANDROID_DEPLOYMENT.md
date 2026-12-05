@@ -11,6 +11,7 @@ yarn android:deploy
 ```
 
 This will:
+
 1. ✅ Bump the versionCode automatically
 2. ✅ Clean previous builds
 3. ✅ Build the release AAB (Android App Bundle)
@@ -25,6 +26,7 @@ yarn android:deploy
 ```
 
 This automatically:
+
 - Bumps `versionCode` in build.gradle
 - Builds the release AAB
 - Provides upload instructions
@@ -79,6 +81,7 @@ keytool -genkeypair -v \
 ```
 
 You'll be asked for:
+
 - Keystore password (REMEMBER THIS!)
 - Key password (REMEMBER THIS!)
 - Your name, organization, etc.
@@ -161,6 +164,7 @@ android/app/*.keystore
 ## 📤 Uploading to Google Play
 
 After running `yarn android:deploy`, you'll have an AAB file at:
+
 ```
 android/app/build/outputs/bundle/release/app-release.aab
 ```
@@ -236,6 +240,7 @@ adb install -r android/app/build/outputs/apk/release/app-release.apk
 ### Build Fails
 
 1. **Clean everything:**
+
    ```bash
    cd android
    ./gradlew clean
@@ -250,11 +255,13 @@ adb install -r android/app/build/outputs/apk/release/app-release.apk
 ### Signing Errors
 
 1. **Verify keystore exists:**
+
    ```bash
    ls -la android/app/*.keystore
    ```
 
 2. **Check keystore.properties:**
+
    ```bash
    cat android/keystore.properties
    ```
@@ -273,9 +280,11 @@ adb install -r android/app/build/outputs/apk/release/app-release.apk
 ## 📝 What Gets Modified
 
 When running `yarn android:deploy`:
+
 - `android/app/build.gradle` - versionCode (always auto-incremented)
 
 When running `yarn package:bump`:
+
 - `package.json` - version field (marketing version)
 
 ## 🎯 Tips

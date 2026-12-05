@@ -4,14 +4,14 @@ appId: com.fogcitysingers.goodtags
 # Entry/Exit: home screen (home tab)
 
 - tapOn:
-    id: "classic"
+    id: 'classic'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-classic-01-main
 
 - runFlow:
     file: _collection.yaml
     env:
-        NAME: classic
-        SEQ: ${SEQ}
+      NAME: classic
+      SEQ: ${SEQ}
 
 - tapOn:
-    text: "tab_home"
+    text: 'tab_home'

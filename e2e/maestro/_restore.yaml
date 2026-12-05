@@ -4,11 +4,11 @@ appId: com.fogcitysingers.goodtags
 # Entry/Exit: home screen (home tab)
 
 - tapOn:
-    id: "data"
+    id: 'data'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-restore-01-data
 
 - tapOn:
-    id: "restore"
+    id: 'restore'
     repeat: 2
     delay: 1000
 - waitForAnimationToEnd
@@ -17,8 +17,8 @@ appId: com.fogcitysingers.goodtags
 - runFlow:
     commands:
       - tapOn:
-            point: "8%, 30%"
-            delay: 1000
+          point: '8%, 30%'
+          delay: 1000
       - waitForAnimationToEnd
       - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-restore-03-restored
 

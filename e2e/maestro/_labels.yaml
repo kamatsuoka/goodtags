@@ -60,8 +60,8 @@ appId: com.fogcitysingers.goodtags
 # drag 'mid' below 'first'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-labels-06-editor-renamed
 - swipe:
-    start: "90%, 16%"
-    end: "90%, 22%"
+    start: '90%, 16%'
+    end: '90%, 22%'
     duration: 2500
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-labels-07-reordered
 # exit edit mode

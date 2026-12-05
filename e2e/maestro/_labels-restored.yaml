@@ -5,12 +5,12 @@ appId: com.fogcitysingers.goodtags
 
 # labels screen
 - tapOn:
-    id: "labels"
+    id: 'labels'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-labels-restored-01-main
 
 # view tags labeled 'first'
 - tapOn:
-    id: "first"
+    id: 'first'
 - takeScreenshot: ${SCREENSHOT_DIR}/${SEQ}-labels-restored-02-first
 
 - tapOn:
