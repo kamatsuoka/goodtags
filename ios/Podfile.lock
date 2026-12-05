@@ -1432,7 +1432,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - react-native-blob-util (1.1.1):
+  - react-native-blob-util (1.2.0):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2012,7 +2012,7 @@ PODS:
     - React-utils (= 0.88.1)
     - ReactNativeDependencies
   - ReactNativeDependencies (0.88.1)
-  - ReactNativePdfRenderer (2.3.0):
+  - ReactNativePdfRenderer (3.1.0):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2749,7 +2749,7 @@ SPEC CHECKSUMS:
   React-Mapbuffer: 50c4d7a1ff3f18413cbaf897c8b5ce46baa491b3
   React-microtasksnativemodule: 0207d6133274a7cbfc3d0dae326e3055c8cfcf9e
   React-mutationobservernativemodule: b97a67c29f724d18a92379e7390f24350acb433a
-  react-native-blob-util: d6d697d317d909e343fdd36ff6bdfac72586aff4
+  react-native-blob-util: 90b1b33fc101f8cc2f34714d5636e4b58c17f467
   react-native-document-picker: 50a726bc25bddb4816c4dd3726681a5f85e9c1ed
   react-native-safe-area-context: 56700b839169ce88ffcec68c40447916fe512462
   react-native-slider: 92596cf8c74eb17d7c7879a277a7a5488a3e06f2
@@ -2791,7 +2791,7 @@ SPEC CHECKSUMS:
   ReactCodegen: 3840312f5071bb6b953b35a029c5c6dcf06b435e
   ReactCommon: b63ce798b898ed77c6cfdeb80b18080161f52ed5
   ReactNativeDependencies: a5164c3ebbe90d992022b5d9cbabbf770a6d7d05
-  ReactNativePdfRenderer: 60be30ed4ea65dc061ae017ebfe27561e5daeea4
+  ReactNativePdfRenderer: 1984c4c58c61e10ee6558cf8d7fa9fc08d2da73f
   RNCAsyncStorage: 9aad1f18e1b3d98690ae696b01bd984054108916
   RNDeviceInfo: 4c852998208b60dc192ae3529e5867817719ad1e
   RNGestureHandler: e19fcf39b0212e0eb8bc7ca1e645500eb492f6be

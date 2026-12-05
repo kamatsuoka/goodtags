@@ -7214,13 +7214,13 @@ __metadata:
     prettier-plugin-organize-imports: "npm:^4.3.0"
     react: "npm:19.3.0"
     react-native: "npm:0.88.1"
-    react-native-blob-util: "npm:~1.1.1"
+    react-native-blob-util: "npm:~1.2.0"
     react-native-device-info: "npm:^15.0.2"
     react-native-draggable-flatlist: "npm:^4.0.3"
     react-native-error-boundary: "npm:^3.1.0"
     react-native-gesture-handler: "npm:~3.3.0"
     react-native-paper: "npm:^5.15.5"
-    react-native-pdf-renderer: "patch:react-native-pdf-renderer@npm%3A2.3.0#~/.yarn/patches/react-native-pdf-renderer-npm-2.3.0-703225dbf5.patch"
+    react-native-pdf-renderer: "npm:~3.1.0"
     react-native-promise-rejection-utils: "npm:^0.0.1"
     react-native-reanimated: "npm:4.7.1"
     react-native-safe-area-context: "npm:~5.11.1"
@@ -10572,15 +10572,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-blob-util@npm:~1.1.1":
-  version: 1.1.1
-  resolution: "react-native-blob-util@npm:1.1.1"
+"react-native-blob-util@npm:~1.2.0":
+  version: 1.2.0
+  resolution: "react-native-blob-util@npm:1.2.0"
   dependencies:
     base-64: "npm:1.0.0"
   peerDependencies:
     react: "*"
     react-native: ">=0.84.0"
-  checksum: 10/7759927b19d9862ca01ad446e13a4b22da9345deb41fc80611f0ed57f3a0525acc70c1d92eb96159a370fe37d0ba68a7a30547b5b6b80e6f99d99b10910ac1a8
+  checksum: 10/a07f0993a203a6be6198d7f0cad7d5b2287869c0d828340bc5d0ba166740961641cac3dfb1a6ff71ad91d186b5a1432d6e7c1e2af93f44faa6a96299cca06797
   languageName: node
   linkType: hard
 
@@ -10655,21 +10655,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-pdf-renderer@npm:2.3.0":
-  version: 2.3.0
-  resolution: "react-native-pdf-renderer@npm:2.3.0"
+"react-native-pdf-renderer@npm:~3.1.0":
+  version: 3.1.0
+  resolution: "react-native-pdf-renderer@npm:3.1.0"
   peerDependencies:
-    react-native: ">=0.71"
-  checksum: 10/3d29c5851989243ae9d57f7b2f396cb74a0770c2d2fc042abc1fdce50e6dce7e7eeae3dd06068f4363090c9fe1b41ddcd820e9227b0a5d6bb7d7366319381801
-  languageName: node
-  linkType: hard
-
-"react-native-pdf-renderer@patch:react-native-pdf-renderer@npm%3A2.3.0#~/.yarn/patches/react-native-pdf-renderer-npm-2.3.0-703225dbf5.patch":
-  version: 2.3.0
-  resolution: "react-native-pdf-renderer@patch:react-native-pdf-renderer@npm%3A2.3.0#~/.yarn/patches/react-native-pdf-renderer-npm-2.3.0-703225dbf5.patch::version=2.3.0&hash=825424"
-  peerDependencies:
-    react-native: ">=0.71"
-  checksum: 10/3950905134ba00175cfd91e12861395368d29bc1cd5d67a61523b5ff2e7a671b62fa2432dd1e87008b75f177e4f9b50692216981e539f2158aa24f9eb9f3c142
+    react-native: ">=0.80"
+  checksum: 10/d7b078b93209c7566acf9fcbd80d4ed3fa0babfa0f85097259862018b0b1e55062f47e392da3e4bba6f0bdfef66e0a043b2bc7e21df6ffb4a7d7a8b6e74e8bf6
   languageName: node
   linkType: hard
 
