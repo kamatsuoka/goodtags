@@ -9,8 +9,7 @@ This checklist lists important files and folders from the old `goodtags` project
 - `README.md` (review for docs and badges)
 
 **Linters & Formatters**
-- `.eslintrc.js` (diffed — merge carefully)
-- `.eslintignore`
+- `eslint.config.js` (flat config; replaced `.eslintrc.js` and `.eslintignore` with ESLint 9 — merge carefully)
 - `.prettierrc.js` (diffed), `.prettierignore`
 - `.yarnrc.yml` (diffed), `.gitattributes`
 - `.vscode/settings.json`, `jsconfig.json`, `.xcode.env`
